@@ -1,0 +1,33 @@
+# Cisco R1 - SNMP Configuration
+
+## Device Information
+
+- Device: Cisco Router R1
+- Simulation: GNS3
+- Protocol: SNMPv2c
+- SNMP Port: UDP 161
+
+## Interface Configuration
+
+| Interface | IP Address |
+|---|---|
+| FastEthernet0/0 | 192.168.10.1/24 |
+| FastEthernet0/1 | 192.168.56.110/24 |
+
+## SNMP Configuration Example
+
+The following commands illustrate the SNMP configuration used in the lab.
+
+```cisco
+configure terminal
+snmp-server community YOUR_READ_ONLY_COMMUNITY RO
+snmp-server location GNS3-lab
+snmp-server contact admin01
+end
+```
+
+Replace `YOUR_READ_ONLY_COMMUNITY` with a private value when configuring your own lab. Never publish the real community string.
+
+## Purpose
+
+This configuration allows Zabbix to collect network interface information from Cisco R1 using SNMPv2c.
